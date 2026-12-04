@@ -1,31 +1,38 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Img } from './components/Img'
 import { LaneMap } from './components/LaneMap'
-import { SITE, SERVICES, REGIONS, PRINCIPLES, ROAD } from './data/site'
+import { SITE, SERVICES, REGIONS, PRINCIPLES, ROAD, AGGREGATE, MATERIALS } from './data/site'
 import { initMotion } from './lib/motion'
 
 const NAV = [
   ['Services', '#services'],
+  ['Aggregate', '#aggregate'],
   ['Lanes', '#lanes'],
   ['How we work', '#approach'],
   ['Carrier info', '#carrier'],
   ['Contact', '#contact'],
 ] as const
 
-export function Wordmark({ light = false }: { light?: boolean }) {
-  return (
-    <span className={`wm${light ? ' wm--light' : ''}`} aria-label="KSB Trucking Inc">
-      <svg className="wm__mark" viewBox="0 0 40 28" aria-hidden="true">
-        <path d="M9 2h9L9 26H0z" />
-        <path d="M24 2h9l-9 24h-9z" opacity=".55" />
-      </svg>
-      <span className="wm__ksb">KSB</span>
-      <span className="wm__rule" aria-hidden="true" />
-      <span className="wm__sub">
-        Trucking
-        <br />
-        Inc
+const BASE = import.meta.env.BASE_URL
+
+/** Real KSB Trucking Inc logo (vectorised from the client's artwork). tone: auto = white over the hero, colour once the header is solid. */
+export function Logo({ tone = 'dark', className = '' }: { tone?: 'dark' | 'light' | 'auto'; className?: string }) {
+  if (tone === 'auto')
+    return (
+      <span className={`logo logo--auto ${className}`}>
+        <img className="logo__c" src={`${BASE}ksb-logo.svg`} alt="KSB Trucking Inc." width="825" height="345" />
+        <img className="logo__w" src={`${BASE}ksb-logo-white.svg`} alt="" aria-hidden="true" width="825" height="345" />
       </span>
+    )
+  return (
+    <span className={`logo ${className}`}>
+      <img
+        src={`${BASE}${tone === 'light' ? 'ksb-logo-white.svg' : 'ksb-logo.svg'}`}
+        alt="KSB Trucking Inc."
+        width="825"
+        height="345"
+        loading="lazy"
+      />
     </span>
   )
 }
@@ -39,7 +46,7 @@ function Header() {
     <header className="hdr" data-hdr>
       <div className="hdr__in wrap">
         <a href="#top" className="hdr__brand" onClick={() => setOpen(false)}>
-          <Wordmark />
+          <Logo tone="auto" className="logo--hdr" />
         </a>
         <nav className="hdr__nav" aria-label="Primary">
           {NAV.map(([l, h]) => (
@@ -193,7 +200,7 @@ function Services() {
           </p>
           <h2 id="svc-h" className="h2" data-lines>
             <span className="line">
-              <span>One trailer type.</span>
+              <span>Dry van and aggregate.</span>
             </span>
             <span className="line">
               <span className="muted">Run with care.</span>
@@ -208,6 +215,11 @@ function Services() {
                 <div>
                   <h3 className="svc__t">{s.t}</h3>
                   <p className="svc__d">{s.d}</p>
+                  {s.href && (
+                    <a className="link svc__go" href={s.href}>
+                      {s.cta} <Arrow />
+                    </a>
+                  )}
                 </div>
                 <div className="svc__mimg">
                   <Img slot={s.img} sizes="(max-width: 900px) 92vw, 1px" />
@@ -219,13 +231,13 @@ function Services() {
             <div className="svc__frame">
               {SERVICES.map((s, i) => (
                 <div key={s.n} className={`svc__img${i === 0 ? ' is-on' : ''}`} data-svc-img={i}>
-                  <Img slot={s.img} sizes="(max-width: 900px) 1px, 46vw" />
+                  <Img slot={s.stage ?? s.img} sizes="(max-width: 900px) 1px, 46vw" />
                 </div>
               ))}
               <span className="svc__cap">
                 <span data-svc-cap>{SERVICES[0].t}</span>
                 <span className="num" data-svc-num>
-                  01 / 04
+                  01 / {String(SERVICES.length).padStart(2, '0')}
                 </span>
               </span>
             </div>
@@ -244,6 +256,79 @@ function Services() {
             <p className="spec__v">{v}</p>
           </div>
         ))}
+      </div>
+    </section>
+  )
+}
+
+function Aggregate() {
+  const quote = `mailto:${SITE.email}?subject=${encodeURIComponent('Aggregate quote')}&body=${encodeURIComponent(
+    'Material:\nPickup (pit, quarry or site):\nDelivery site:\nTrailer: live bottom / end dump\nDate and number of loads:\n',
+  )}`
+  return (
+    <section className="agg" id="aggregate" aria-labelledby="agg-h">
+      <div className="wrap">
+        <div className="sec-head">
+          <p className="eyebrow" data-rv>
+            Aggregate hauling
+          </p>
+          <h2 id="agg-h" className="h2" data-lines>
+            <span className="line">
+              <span>Live bottom and end dump.</span>
+            </span>
+            <span className="line">
+              <span className="muted">Material, moved cleanly.</span>
+            </span>
+          </h2>
+        </div>
+        <p className="agg__lede" data-rv>
+          Gravel, sand, stone, asphalt millings and soil, hauled for contractors, job sites and pits and quarries
+          across Ontario. The same dispatch desk and the same straight answers as our dry van freight.
+        </p>
+        <div className="agg__media">
+          <figure className="agg__fig agg__fig--a" data-rv>
+            <div className="agg__img">
+              <Img slot="real-sidedump" sizes="(max-width: 900px) 92vw, 54vw" alt="KSB Trucking Peterbilt tractor with a side dump trailer" />
+            </div>
+            <figcaption>
+              <span>Our fleet</span>
+              <span>Side dump</span>
+            </figcaption>
+          </figure>
+          <figure className="agg__fig agg__fig--b" data-rv>
+            <div className="agg__img">
+              <Img slot="real-enddump" sizes="(max-width: 900px) 92vw, 38vw" alt="KSB Trucking Mack tractor unloading an end dump trailer at an aggregate yard" />
+            </div>
+            <figcaption>
+              <span>Our fleet</span>
+              <span>End dump</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div className="agg__grid">
+          {AGGREGATE.map((a, i) => (
+            <article key={a.t} className="agg__card" data-rv>
+              <span className="num agg__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{a.t}</h3>
+              <p>{a.d}</p>
+            </article>
+          ))}
+        </div>
+        <div className="agg__foot" data-rv>
+          <ul className="agg__chips" aria-label="Materials we haul">
+            {MATERIALS.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+          <div className="agg__cta">
+            <a className="btn btn--accent" href={quote}>
+              Request an aggregate quote <Arrow />
+            </a>
+            <a className="link" href={`tel:${SITE.people[1].tel}`}>
+              Dispatch {SITE.people[1].phone}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -425,7 +510,7 @@ function Carrier() {
         </div>
         <div className="card" data-rv>
           <div className="card__top">
-            <Wordmark />
+            <Logo className="logo--card" />
             <span className="card__tag">Carrier profile</span>
           </div>
           <div className="card__ids">
@@ -607,7 +692,7 @@ function Footer() {
   return (
     <footer className="ftr">
       <div className="wrap ftr__top">
-        <Wordmark light />
+        <Logo tone="light" className="logo--ftr" />
         <p className="ftr__big" aria-hidden="true">
           Ontario <span className="muted">⇄</span> United States
         </p>
@@ -648,7 +733,7 @@ function Footer() {
       </div>
       <div className="wrap ftr__base">
         <p>© 2026 {SITE.name}. All rights reserved.</p>
-        <p>Photography is illustrative.</p>
+        <p>Fleet photos are KSB&rsquo;s own trucks. Other photography is illustrative.</p>
       </div>
     </footer>
   )
@@ -674,6 +759,7 @@ export default function App() {
         <Hero />
         <Statement />
         <Services />
+        <Aggregate />
         <Road />
         <Lanes />
         <Approach />

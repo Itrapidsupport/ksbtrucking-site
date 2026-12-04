@@ -16,12 +16,13 @@ export const SITE = {
   ],
 }
 
-export const SERVICES = [
+export const SERVICES: { n: string; t: string; d: string; img: string; stage?: string; href?: string; cta?: string }[] = [
   {
     n: '01',
     t: 'Full truckload',
     d: 'A 53-foot dry van for your freight alone, pickup to delivery. Single pick or multi-stop.',
-    img: 'ftl',
+    img: 'real-dryvan',
+    stage: 'real-dryvan-tall',
   },
   {
     n: '02',
@@ -41,7 +42,32 @@ export const SERVICES = [
     d: 'Check calls at pickup, at the border and on delivery. Signed proof of delivery and a clean invoice follow every load.',
     img: 'dispatch',
   },
+  {
+    n: '05',
+    t: 'Aggregate hauling',
+    d: 'Live bottom and end dump work for gravel, sand, stone, asphalt millings and soil, for Ontario job sites, contractors and pits and quarries.',
+    img: 'real-sidedump',
+    href: '#aggregate',
+    cta: 'Aggregate hauling',
+  },
 ]
+
+export const AGGREGATE = [
+  {
+    t: 'Live bottom',
+    d: 'Live bottom trailers unload from a moving floor, so material comes out clean and controlled with the trailer level. Suited to asphalt, sand, gravel and topsoil.',
+  },
+  {
+    t: 'End dump',
+    d: 'End dump trailers for aggregate, fill and construction material, tipped where you need it on site.',
+  },
+  {
+    t: 'Where we work',
+    d: 'Ontario job sites, contractors, and pits and quarries. Send the material, pickup, drop and dates, and dispatch comes back with a rate.',
+  },
+]
+
+export const MATERIALS = ['Gravel', 'Sand', 'Stone', 'Asphalt millings', 'Soil and topsoil', 'Fill']
 
 export const REGIONS = [
   { r: 'Midwest', s: ['Ohio', 'Michigan', 'Indiana', 'Illinois', 'Wisconsin', 'Minnesota', 'Missouri'] },
