@@ -392,12 +392,6 @@ function Carrier() {
   const rows: [string, ReactNode][] = [
     ['Legal name', SITE.name],
     ['Equipment', '53′ dry van'],
-    [
-      'Mailing address',
-      <>
-        {SITE.street}, {SITE.city}, {SITE.region} {SITE.postal}
-      </>,
-    ],
     ['Certificate of insurance', 'Available on request'],
     ['Carrier setup packet', 'Available on request, with tax forms'],
   ]
@@ -620,11 +614,9 @@ function Footer() {
       </div>
       <div className="wrap ftr__grid">
         <div>
-          <p className="ftr__k">Mailing address</p>
+          <p className="ftr__k">Based in</p>
           <p>
-            {SITE.street}
-            <br />
-            {SITE.city}, {SITE.region} {SITE.postal}
+            {SITE.city}, Ontario
           </p>
         </div>
         <div>

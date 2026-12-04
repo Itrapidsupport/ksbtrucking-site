@@ -3,10 +3,10 @@ export const SITE = {
   short: 'KSB Trucking',
   mc: '1696241',
   dot: '4341250',
-  street: '19 Seedland Cres',
+  street: '',
   city: 'Brampton',
   region: 'ON',
-  postal: 'L6R 0Z6',
+  postal: '',
   email: 'info@ksbtrucking.com',
   safer:
     'https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4341250',
