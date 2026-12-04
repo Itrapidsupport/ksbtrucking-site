@@ -19,31 +19,37 @@ export const SITE = {
 export const SERVICES: { n: string; t: string; d: string; img: string; stage?: string; href?: string; cta?: string }[] = [
   {
     n: '01',
-    t: 'Full truckload',
-    d: 'A 53-foot dry van for your freight alone, pickup to delivery. Single pick or multi-stop.',
+    t: 'Dry van',
+    d: 'A 53-foot dry van, full truckload or partial, pickup to delivery. Single pick or multi-stop.',
     img: 'real-dryvan',
     stage: 'real-dryvan-tall',
   },
   {
     n: '02',
+    t: 'Reefer',
+    d: 'Refrigerated, temperature-controlled freight in 53-foot reefers, across the border and back. Send your set point with the load details.',
+    img: 'night',
+  },
+  {
+    n: '03',
+    t: 'Cross-border',
+    d: 'All over Canada into the United States and back, crossing at Detroit, Port Huron, Buffalo and Lacolle. Dispatch files the eManifest and keeps your customs broker in the loop on PAPS.',
+    img: 'bridge',
+  },
+  {
+    n: '04',
     t: 'Partial loads',
     d: 'Space on a trailer already heading your way. Ask what fits on the lanes we run each week.',
     img: 'interior',
   },
   {
-    n: '03',
-    t: 'Cross-border',
-    d: 'Ontario to the United States and back, crossing at Detroit and Port Huron. Dispatch files the eManifest and keeps your customs broker in the loop on PAPS.',
-    img: 'bridge',
-  },
-  {
-    n: '04',
+    n: '05',
     t: 'Updates & paperwork',
     d: 'Check calls at pickup, at the border and on delivery. Signed proof of delivery and a clean invoice follow every load.',
     img: 'dispatch',
   },
   {
-    n: '05',
+    n: '06',
     t: 'Aggregate hauling',
     d: 'Live bottom and end dump work for gravel, sand, stone, asphalt millings and soil, for Ontario job sites, contractors and pits and quarries.',
     img: 'real-sidedump',
@@ -101,7 +107,7 @@ export const PRINCIPLES = [
 ]
 
 export const ROAD = [
-  { img: 'winter', t: 'Ontario winters', d: 'Freight keeps moving when the 401 turns white.' },
+  { img: 'real-night-dryvan', t: 'Year-round, day and night', d: 'Our dry vans keep moving through Canadian winters and night pickups.' },
   { img: 'farm', t: 'Into the Midwest', d: 'Ohio, Indiana, Illinois and beyond.' },
   { img: 'cab', t: 'Early starts', d: 'Planned around receiving hours and border wait times.' },
   { img: 'city', t: 'Into the Northeast', d: 'New York, New Jersey, Pennsylvania, Connecticut.' },

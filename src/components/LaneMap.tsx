@@ -4,6 +4,9 @@ import MAP from '../data/map.json'
 type Pt = [number, number]
 const C = MAP.cities as unknown as Record<string, Pt>
 const ORIGIN = C['Brampton']
+const MTL = C['Montreal']
+const CROSS = ['Detroit', 'Port Huron', 'Buffalo', 'Lacolle'] as const
+const MTL_DESTS = ['Syracuse', 'Hartford', 'Newark', 'Harrisburg']
 
 // label placement offsets (dx, dy, anchor)
 const LBL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
@@ -48,7 +51,7 @@ function arc(a: Pt, b: Pt) {
   return `M${x1} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`
 }
 
-export const DESTS = Object.keys(C).filter((k) => !['Brampton', 'Detroit', 'Port Huron'].includes(k))
+export const DESTS = Object.keys(C).filter((k) => !['Brampton', 'Montreal', ...CROSS].includes(k as never))
 
 export function LaneMap() {
   const ref = useRef<SVGSVGElement>(null)
@@ -104,7 +107,7 @@ export function LaneMap() {
       className="lanemap"
       viewBox="10 30 790 625"
       role="img"
-      aria-label="Map of recent KSB Trucking lanes from Brampton, Ontario to fifteen U.S. states, crossing at Detroit and Port Huron"
+      aria-label="Map of KSB Trucking lanes from across Canada, including Brampton, Ontario and Montreal, Quebec, into the United States, crossing at Detroit, Port Huron, Buffalo and Lacolle-Champlain"
     >
       <path d={MAP.land} className="lm-land" />
       <path d={MAP.served} className="lm-served" />
@@ -113,10 +116,22 @@ export function LaneMap() {
         {DESTS.map((k, i) => (
           <path key={k} d={arc(ORIGIN, C[k])} className="lm-arc" style={{ ['--i' as string]: i }} pathLength={1} />
         ))}
+        {MTL_DESTS.map((k, i) => (
+          <path
+            key={'m' + k}
+            d={arc(MTL, C[k])}
+            className="lm-arc"
+            style={{ ['--i' as string]: DESTS.length + i }}
+            pathLength={1}
+          />
+        ))}
       </g>
       <g aria-hidden="true">
         {DESTS.map((k) => (
           <circle key={k} r="2.6" className="lm-run" cx={ORIGIN[0]} cy={ORIGIN[1]} />
+        ))}
+        {MTL_DESTS.map((k) => (
+          <circle key={'m' + k} r="2.6" className="lm-run" cx={MTL[0]} cy={MTL[1]} />
         ))}
       </g>
       <g className="lm-cities" aria-hidden="true">
@@ -132,7 +147,19 @@ export function LaneMap() {
             </g>
           )
         })}
-        {(['Detroit', 'Port Huron'] as const).map((k) => {
+        <g className="lm-origin">
+          <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="14" className="lm-pulse" />
+          <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="5" />
+          <text x={ORIGIN[0] + 12} y={ORIGIN[1] - 12}>Brampton</text>
+        </g>
+        <g className="lm-origin">
+          <circle cx={MTL[0]} cy={MTL[1]} r="14" className="lm-pulse" />
+          <circle cx={MTL[0]} cy={MTL[1]} r="5" />
+          <text x={MTL[0] - 12} y={MTL[1] - 12} textAnchor="end">
+            Montreal
+          </text>
+        </g>
+        {CROSS.map((k) => {
           const [x, y] = C[k]
           return (
             <g key={k} className="lm-cross">
@@ -140,11 +167,6 @@ export function LaneMap() {
             </g>
           )
         })}
-        <g className="lm-origin">
-          <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="14" className="lm-pulse" />
-          <circle cx={ORIGIN[0]} cy={ORIGIN[1]} r="5" />
-          <text x={ORIGIN[0] + 12} y={ORIGIN[1] - 12}>Brampton</text>
-        </g>
       </g>
     </svg>
   )

@@ -100,7 +100,7 @@ function Hero() {
           <span>
             Brampton, Ontario
             <span className="dotsep" aria-hidden="true" />
-            <span className="e2">Canada – U.S. dry van</span>
+            <span className="e2">Dry van and reefer, Canada – U.S.</span>
           </span>
         </p>
         <h1 id="hero-h" className="hero__h">
@@ -116,8 +116,9 @@ function Hero() {
           </span>
         </h1>
         <p className="hero__lede in-rise" style={{ ['--d' as string]: '.46s' }}>
-          53-foot dry van loads, full and partial, between Ontario and the United States. One dispatch desk in
-          Brampton, straight answers, and paperwork that is ready before the truck reaches the bridge.
+          53-foot dry van and reefer loads, full and partial, from all over Canada into the United States. One
+          dispatch desk in Brampton, straight answers, and paperwork that is ready before the truck reaches the
+          bridge.
         </p>
         <div className="hero__cta in-rise" style={{ ['--d' as string]: '.58s' }}>
           <a href="#contact" className="btn btn--accent">
@@ -140,7 +141,7 @@ function Hero() {
           </div>
           <div className="hide-sm">
             <dt>Equipment</dt>
-            <dd>53′ dry van</dd>
+            <dd>53′ dry vans and reefers</dd>
           </div>
         </dl>
         <div className="hero__route" aria-hidden="true">
@@ -148,7 +149,7 @@ function Hero() {
           <span className="hero__track">
             <i />
           </span>
-          <span>Detroit</span>
+          <span>Border</span>
           <span className="hero__track">
             <i />
           </span>
@@ -165,16 +166,16 @@ function Statement() {
       <div className="wrap statement__grid">
         <p className="eyebrow">About</p>
         <p className="statement__t" data-brighten>
-          KSB Trucking is a Brampton carrier running dry van freight between Ontario and the United States. Brokers
+          KSB Trucking is a Brampton carrier running dry van and reefer freight from all over Canada into the United States. Brokers
           and shippers deal with the same small team from rate confirmation to proof of delivery, and they hear from
           us before they have to ask.
         </p>
       </div>
       <dl className="wrap stats">
         {[
-          ['53', '′', 'Foot dry van trailers'],
-          ['15', '', 'U.S. states on recent lanes'],
-          ['2', '', 'Border crossings, Detroit and Port Huron'],
+          ['53', '′', 'Foot dry vans and reefers'],
+          ['20', '+', 'U.S. states served'],
+          ['4', '', 'Border crossings, Detroit to Montreal'],
           ['1', '', 'Dispatch desk and one number to call'],
         ].map(([n, u, l]) => (
           <div key={l} className="stats__c">
@@ -200,7 +201,7 @@ function Services() {
           </p>
           <h2 id="svc-h" className="h2" data-lines>
             <span className="line">
-              <span>Dry van and aggregate.</span>
+              <span>Dry van and reefer.</span>
             </span>
             <span className="line">
               <span className="muted">Run with care.</span>
@@ -246,9 +247,9 @@ function Services() {
       </div>
       <div className="spec wrap" data-rv>
         {[
-          ['Equipment', '53′ dry van'],
+          ['Equipment', '53′ dry vans and reefers'],
           ['Load types', 'Full truckload, partial, multi-stop'],
-          ['Border crossings', 'Detroit and Port Huron'],
+          ['Border crossings', 'Detroit, Port Huron, Buffalo and Lacolle'],
           ['Customs', 'eManifest filed by dispatch, PAPS coordinated'],
         ].map(([k, v]) => (
           <div key={k} className="spec__c">
@@ -288,20 +289,29 @@ function Aggregate() {
         <div className="agg__media">
           <figure className="agg__fig agg__fig--a" data-rv>
             <div className="agg__img">
-              <Img slot="real-sidedump" sizes="(max-width: 900px) 92vw, 54vw" alt="KSB Trucking Peterbilt tractor with a side dump trailer" />
+              <Img slot="real-livebottom-action" sizes="(max-width: 900px) 92vw, 44vw" alt="KSB Trucking Peterbilt pulling a live bottom trailer on a job-site road" />
             </div>
             <figcaption>
               <span>Our fleet</span>
-              <span>Side dump</span>
+              <span>Live bottom</span>
             </figcaption>
           </figure>
           <figure className="agg__fig agg__fig--b" data-rv>
             <div className="agg__img">
-              <Img slot="real-enddump" sizes="(max-width: 900px) 92vw, 38vw" alt="KSB Trucking Mack tractor unloading an end dump trailer at an aggregate yard" />
+              <Img slot="real-enddump" sizes="(max-width: 900px) 92vw, 28vw" alt="KSB Trucking Mack tractor unloading an end dump trailer at an aggregate yard" />
             </div>
             <figcaption>
               <span>Our fleet</span>
               <span>End dump</span>
+            </figcaption>
+          </figure>
+          <figure className="agg__fig agg__fig--c" data-rv>
+            <div className="agg__img">
+              <Img slot="real-sidedump" sizes="(max-width: 900px) 92vw, 28vw" alt="KSB Trucking Peterbilt tractor with a live bottom trailer, parked" />
+            </div>
+            <figcaption>
+              <span>Our fleet</span>
+              <span>Live bottom</span>
             </figcaption>
           </figure>
         </div>
@@ -353,7 +363,7 @@ function Road() {
           {ROAD.map((r, i) => (
             <figure key={r.img} className="road__card">
               <div className="road__img">
-                <Img slot={r.img} sizes="(max-width: 700px) 84vw, 44vw" />
+                <Img slot={r.img} sizes="(max-width: 700px) 84vw, 44vw" alt={r.img.startsWith('real-') ? `KSB Trucking: ${r.t}` : ''} />
               </div>
               <figcaption>
                 <span className="num">{String(i + 1).padStart(2, '0')}</span>
@@ -383,16 +393,16 @@ function Lanes() {
           </p>
           <h2 id="lanes-h" className="h2 h2--light" data-lines>
             <span className="line">
-              <span>Ontario to</span>
+              <span>All over Canada</span>
             </span>
             <span className="line">
-              <span className="muted">fifteen states.</span>
+              <span className="muted">into the USA.</span>
             </span>
           </h2>
           <p className="lanes__lede" data-rv>
-            Recent loads have run from the Greater Toronto Area into the Midwest, the Northeast and the South, as far
-            as Texas. Freight crosses at Detroit or Port Huron, and we plan return loads back into
-            Ontario.
+            We pick up all over Canada, from Ontario to Montreal and beyond, and deliver into more than 20 U.S.
+            states, from the Midwest and the Northeast to the South as far as Texas. Freight crosses at Detroit, Port
+            Huron, Buffalo or Lacolle, and we plan return loads back into Canada.
           </p>
           <div className="lanes__regions" data-rv>
             {REGIONS.map((g) => (
@@ -407,17 +417,17 @@ function Lanes() {
             ))}
           </div>
           <p className="lanes__fine" data-rv>
-            Map shows recent lanes, not a limit. Ask about yours.
+            Highlighted states are regular U.S. lanes, not a limit. Ask about yours.
           </p>
         </div>
         <div className="lanes__map" data-rv>
           <LaneMap />
           <ul className="lanes__legend" aria-hidden="true">
             <li>
-              <i className="lg-o" /> Ontario
+              <i className="lg-o" /> Canada
             </li>
             <li>
-              <i className="lg-s" /> States served
+              <i className="lg-s" /> Regular U.S. lanes
             </li>
             <li>
               <i className="lg-x" /> Border crossing
@@ -426,11 +436,19 @@ function Lanes() {
           <div className="lanes__bridges">
             <div>
               <p className="lanes__bk">Detroit, Michigan</p>
-              <p>Gordie Howe International Bridge</p>
+              <p>Gordie Howe and Ambassador bridges</p>
             </div>
             <div>
               <p className="lanes__bk">Port Huron, Michigan</p>
               <p>Blue Water Bridge</p>
+            </div>
+            <div>
+              <p className="lanes__bk">Buffalo, New York</p>
+              <p>Peace Bridge, Fort Erie – Buffalo</p>
+            </div>
+            <div>
+              <p className="lanes__bk">Montreal corridor</p>
+              <p>Lacolle – Champlain, Quebec – New York</p>
             </div>
           </div>
         </div>
@@ -476,7 +494,7 @@ function Approach() {
 function Carrier() {
   const rows: [string, ReactNode][] = [
     ['Legal name', SITE.name],
-    ['Equipment', '53′ dry van'],
+    ['Equipment', '53′ dry vans and reefers'],
     ['Certificate of insurance', 'Available on request'],
     ['Carrier setup packet', 'Available on request, with tax forms'],
   ]
@@ -694,7 +712,7 @@ function Footer() {
       <div className="wrap ftr__top">
         <Logo tone="light" className="logo--ftr" />
         <p className="ftr__big" aria-hidden="true">
-          Ontario <span className="muted">⇄</span> United States
+          Canada <span className="muted">⇄</span> United States
         </p>
       </div>
       <div className="wrap ftr__grid">

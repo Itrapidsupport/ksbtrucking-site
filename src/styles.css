@@ -1805,7 +1805,7 @@ html.js:not(.rm) .statement__t .w {
 }
 @media (min-width: 900px) {
   .agg__media {
-    grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
     height: clamp(420px, 44vw, 680px);
   }
 }
@@ -1835,8 +1835,14 @@ html.js:not(.rm) .statement__t .w {
   height: 100%;
   object-fit: cover;
 }
+.agg__fig--a .agg__img img {
+  object-position: 50% 62%;
+}
 .agg__fig--b .agg__img img {
   object-position: 50% 58%;
+}
+.agg__fig--c .agg__img img {
+  object-position: 50% 78%;
 }
 .agg__fig::after {
   content: '';
