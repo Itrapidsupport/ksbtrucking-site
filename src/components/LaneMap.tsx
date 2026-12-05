@@ -19,14 +19,16 @@ const LBL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   Syracuse: [9, -4, 'start'],
   Hagerstown: [-2, 16, 'middle'],
   Chicago: [-9, 4, 'end'],
-  Milwaukee: [-9, 2, 'end'],
+  Milwaukee: [-9, 5, 'end'],
   Minneapolis: [-9, 4, 'end'],
-  'Grand Rapids': [-7, -9, 'end'],
+  'Grand Rapids': [-7, -12, 'end'],
   Indianapolis: [-9, 4, 'end'],
   Louisville: [9, 6, 'start'],
   'St. Louis': [-9, 4, 'end'],
   'Oklahoma City': [-9, 4, 'end'],
   Dallas: [9, 5, 'start'],
+  Nashville: [-9, 4, 'end'],
+  Atlanta: [9, 5, 'start'],
 }
 const MINOR = new Set(['Hagerstown', 'Grand Rapids', 'Harrisburg', 'Hartford', 'Syracuse', 'Indianapolis', 'Louisville'])
 
@@ -105,7 +107,7 @@ export function LaneMap() {
     <svg
       ref={ref}
       className="lanemap"
-      viewBox="10 30 790 625"
+      viewBox="10 25 780 655"
       role="img"
       aria-label="Map of KSB Trucking lanes from across Canada, including Brampton, Ontario and Montreal, Quebec, into the United States, crossing at Detroit, Port Huron, Buffalo and Lacolle-Champlain"
     >

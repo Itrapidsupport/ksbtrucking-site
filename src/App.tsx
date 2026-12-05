@@ -79,7 +79,7 @@ function Header() {
           ))}
         </nav>
         <div className="mnav__foot">
-          <a href={`tel:${SITE.people[1].tel}`}>Dispatch {SITE.people[1].phone}</a>
+          <a href={`tel:${SITE.people[0].tel}`}>Dispatch {SITE.people[0].phone}</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
       </div>
@@ -334,8 +334,8 @@ function Aggregate() {
             <a className="btn btn--accent" href={quote}>
               Request an aggregate quote <Arrow />
             </a>
-            <a className="link" href={`tel:${SITE.people[1].tel}`}>
-              Dispatch {SITE.people[1].phone}
+            <a className="link" href={`tel:${SITE.people[0].tel}`}>
+              Dispatch {SITE.people[0].phone}
             </a>
           </div>
         </div>
@@ -401,7 +401,7 @@ function Lanes() {
           </h2>
           <p className="lanes__lede" data-rv>
             We pick up all over Canada, from Ontario to Montreal and beyond, and deliver into more than 20 U.S.
-            states, from the Midwest and the Northeast to the South as far as Texas. Freight crosses at Detroit, Port
+            states, from the Midwest and the Northeast to the South, from Atlanta and Florida to Texas. Freight crosses at Detroit, Port
             Huron, Buffalo or Lacolle, and we plan return loads back into Canada.
           </p>
           <div className="lanes__regions" data-rv>
@@ -649,7 +649,7 @@ function QuoteForm() {
           <a href={sent}>
             <strong>{SITE.email}</strong>
           </a>{' '}
-          or call dispatch at <a href={`tel:${SITE.people[1].tel}`}>{SITE.people[1].phone}</a>.
+          or call dispatch at <a href={`tel:${SITE.people[0].tel}`}>{SITE.people[0].phone}</a>.
         </p>
       )}
     </form>

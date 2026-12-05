@@ -11,8 +11,7 @@ export const SITE = {
   safer:
     'https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4341250',
   people: [
-    { name: 'Kevin (Kulvir) Brar', role: 'Main office line', phone: '647-529-2927', tel: '+16475292927' },
-    { name: 'Kim Toor', role: 'Dispatch & operations', phone: '647-540-3699', tel: '+16475403699' },
+    { name: 'Kevin (Kulvir) Brar', role: 'Dispatch', phone: '647-529-2927', tel: '+16475292927' },
   ],
 }
 
@@ -78,13 +77,13 @@ export const MATERIALS = ['Gravel', 'Sand', 'Stone', 'Asphalt millings', 'Soil a
 export const REGIONS = [
   { r: 'Midwest', s: ['Ohio', 'Michigan', 'Indiana', 'Illinois', 'Wisconsin', 'Minnesota', 'Missouri'] },
   { r: 'Northeast', s: ['New York', 'Pennsylvania', 'New Jersey', 'Connecticut', 'Maryland'] },
-  { r: 'South', s: ['Kentucky', 'Oklahoma', 'Texas'] },
+  { r: 'South', s: ['Kentucky', 'Tennessee', 'Georgia', 'South Carolina', 'Florida', 'Oklahoma', 'Texas'] },
 ]
 
 export const LANE_CITIES = [
   'Columbus', 'Pittsburgh', 'Harrisburg', 'Newark', 'Hartford', 'Syracuse', 'Hagerstown',
   'Chicago', 'Milwaukee', 'Minneapolis', 'Grand Rapids', 'Indianapolis', 'Louisville',
-  'St. Louis', 'Oklahoma City', 'Dallas',
+  'Nashville', 'Atlanta', 'St. Louis', 'Oklahoma City', 'Dallas',
 ]
 
 export const PRINCIPLES = [
@@ -111,5 +110,5 @@ export const ROAD = [
   { img: 'farm', t: 'Into the Midwest', d: 'Ohio, Indiana, Illinois and beyond.' },
   { img: 'cab', t: 'Early starts', d: 'Planned around receiving hours and border wait times.' },
   { img: 'city', t: 'Into the Northeast', d: 'New York, New Jersey, Pennsylvania, Connecticut.' },
-  { img: 'aerial', t: 'Long haul south', d: 'Kentucky, Texas and Oklahoma.' },
+  { img: 'aerial', t: 'Long haul south', d: 'Tennessee, Georgia, South Carolina, Florida and Texas.' },
 ]
