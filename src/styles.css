@@ -1314,6 +1314,9 @@ html.js:not(.rm) .statement__t .w {
   height: 100%;
   object-fit: cover;
 }
+.approach__img {
+  object-position: 30% 50%;
+}
 .approach__grid {
   display: grid;
   gap: 24px;

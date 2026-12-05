@@ -461,7 +461,7 @@ function Approach() {
   return (
     <section className="approach" id="approach" aria-labelledby="ap-h">
       <div className="approach__media" data-reveal-wide>
-        <Img slot="wide" sizes="100vw" alt="" imgClass="approach__img" />
+        <Img slot="wide" sizes="100vw" alt="KSB Trucking white International LT, unit 101, hauling a 53-foot dry van down a forest-lined Ontario highway in autumn" imgClass="approach__img" />
       </div>
       <div className="wrap approach__grid">
         <div className="sec-head sec-head--stack">
